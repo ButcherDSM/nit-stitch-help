@@ -19,12 +19,13 @@ nav{align-self:start;position:sticky;top:12px}nav a,.quick a{display:block;color
 .guide,.intro{margin-bottom:14px;scroll-margin-top:12px}.guide h2,.intro h2{margin:0 0 8px;line-height:1.25;font-size:24px}.guide p,.intro p{margin:6px 0 12px}.guide ol{padding-left:25px;margin:8px 0}.guide li{padding:4px 0}.note{background:#eaf2ff;border-left:4px solid var(--blue);padding:10px 13px;border-radius:5px;color:var(--navy)}
 .quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.quick a{background:#eaf2ff;border:1px solid var(--line)}.muted{color:var(--muted);font-size:14px}.top{display:inline-block;color:var(--blue);font-size:14px;margin-top:8px}
 footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-size:14px}[hidden]{display:none!important}
+.toolmap{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolmap a{display:flex;align-items:center;gap:8px;background:#eaf2ff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--navy);font-weight:600}.toolmap b{display:grid;place-items:center;width:30px;height:30px;background:var(--blue);color:white;border-radius:7px;font-size:19px}
 @media(max-width:720px){.layout{grid-template-columns:1fr}nav{position:static}nav a{display:inline-block;padding:6px 9px}.guide,.intro,nav{padding:15px}main{padding:14px 12px 32px}}
 </style>
 </head>
 <body id="top">
 <header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
-<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
+<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
 <script>
 const content={
@@ -60,6 +61,13 @@ const el=id=>document.getElementById(id);
 function link(id,label){const a=document.createElement("a");a.href="#"+id;a.textContent=label;return a}
 function render(){
  const c=content[lang];document.documentElement.lang=lang;document.title="NIT Stitch — "+c.title;
+ el("toolsTitle").textContent=lang==="uk"?"Кнопки робочого поля":"Workspace buttons";
+ el("toolsNote").textContent=lang==="uk"?"Натисніть кнопку, щоб перейти до пояснення. Порядок інструментів можна змінити в застосунку.":"Tap a button to read its guide. Tool order can be changed in the app.";
+ el("toolmap").replaceChildren();
+ const toolLabels=lang==="uk"?["Навігація","Позначення","Пошук","Копії","Налаштування"]:["Navigate","Mark","Find","Backups","Settings"];
+ [["↔","canvas"],["✓","mark"],["⌖","finder"],["↶","backup"],["⚙","settings"]].forEach(([icon,id],i)=>{
+  const a=link(id,"");const b=document.createElement("b");b.textContent=icon;b.setAttribute("aria-hidden","true");a.append(b,document.createTextNode(toolLabels[i]));el("toolmap").append(a);
+ });
  for(const [id,v] of Object.entries({title:c.title,subtitle:c.sub,start:c.start,intro:c.intro,foot:c.foot,empty:c.empty}))el(id).textContent=v;
  el("search").placeholder=c.search;el("search").setAttribute("aria-label",c.search);
  for(const l of ["uk","en"])el(l).setAttribute("aria-pressed",String(l===lang));
