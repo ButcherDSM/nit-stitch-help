@@ -103,11 +103,7 @@ function addVideo(section, id, title) {
  summary.textContent = lang === "uk" ? "Дивитися приклад" : "Watch an example";
  details.append(summary);
  let video;
- details.addEventListener("toggle", () => {
-  if (!details.open) {
-   if (video) video.pause();
-   return;
-  }
+ function prepareVideo() {
   if (video) return;
   video = document.createElement("video");
   video.controls = true;
@@ -125,6 +121,16 @@ function addVideo(section, id, title) {
    video.append(track);
   }
   details.append(video);
+ }
+ summary.addEventListener("click", () => {
+  if (details.open) {
+   if (video) video.pause();
+   return;
+  }
+  prepareVideo();
+  video.play().catch(() => {
+   // The player controls remain available if the browser blocks playback.
+  });
  });
  section.append(details);
 }
