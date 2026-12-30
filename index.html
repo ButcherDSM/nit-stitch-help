@@ -53,7 +53,7 @@ items:[
 ["stock","Запаси та покупки","Обліковуйте наявні нитки й складайте список покупок.","У налаштуваннях відкрийте «Склад ниток і покупки» та увімкніть склад.","На вкладці «Склад» додайте запас за брендом і номером та вкажіть кількість.","Наприклад, додайте на склад DMC 310 і наявну кількість мотків. На вкладці «Покупки» перегляньте потрібні нитки."],
 ["guides","Орієнтири під час вишивання","Зосередьтеся на рядку або знайдіть наступний стібок обраною ниткою.","Відкрийте «Орієнтири» в налаштуваннях. Виберіть фокус на рядку чи стовпці або увімкніть відстань до наступного стібка.","Виберіть нитку в легенді. Торкніться клітинки, щоб задати початок.","Коли підказки більше не потрібні, натисніть «Вимкнути всі орієнтири»."],
 ["palettes","Мої палітри","Зберігайте власні набори ниток для повторного використання.","У налаштуваннях відкрийте «Мої палітри».","Натисніть «+». Вкажіть набір палітри, бренд і номер, назву, колір та символ нитки. Натисніть «Зберегти»."],
-["manual","Ручна перевірка імпорту","Виправте результат розпізнавання та звірте його з оригіналом.","Відкрийте імпортовану схему і знайдіть ділянку, яка потребує перевірки.","Скористайтеся доступними інструментами ручної правки, щоб виправити сітку, легенду або стібки.","Порівняйте результат з оригіналом, збережіть проєкт і відкрийте його знову, щоб перевірити зміни."],
+["manual","Ручна перевірка імпорту","Виправте результат розпізнавання та звірте його з оригіналом.","Відкрийте імпортовану схему і знайдіть ділянку, яка потребує перевірки.","Для редагованої схеми відкрийте «Налаштування» → «Редагувати копію схеми». Виберіть клітинку та додайте або виправте стібок. У відео показано редактор на тестовій схемі OXS.","Порівняйте результат з оригіналом, збережіть проєкт і відкрийте його знову, щоб перевірити зміни."],
 ["warnings","Якщо імпорт частковий","Дізнайтеся, що могло залишитися поза схемою.","Прочитайте повідомлення про сумісність після імпорту.","Порівняйте розміри, символи, нитки й спеціальні стібки з оригіналом. Відсутні дані не слід вважати підтвердженими.","Збережіть вихідний файл. Якщо результат відрізняється, занотуйте формат, версію застосунку та текст попередження."]
 ]},
 en:{
@@ -76,7 +76,7 @@ items:[
 ["stock","Thread stash and shopping","Keep track of threads and your shopping list.","Open Thread stash and shopping in Settings and enable the stash.","On the Stash tab, add thread by brand and number and enter the quantity.","For example, add DMC 310 and the number of skeins you own. Open the Shopping tab to review needed threads."],
 ["guides","Stitch guides","Focus on a line or find the next stitch for the selected thread.","Open Stitch guides in Settings. Choose row or column focus, or turn on Distance to next stitch.","Select a thread in the legend. Tap a cell to set the starting point.","Choose Turn off all guides when you no longer need the hints."],
 ["palettes","My palettes","Save your own sets of threads for reuse.","Open My palettes in Settings.","Tap +. Enter the palette set, brand and number, name, colour and symbol of the thread. Tap Save."],
-["manual","Review an import","Correct the recognition result and compare it with the original.","Open the imported chart and find an area that needs review.","Use the available editing tools to correct the grid, legend or stitches.","Compare with the original, save the project and reopen it to check your changes."],
+["manual","Review an import","Correct the recognition result and compare it with the original.","Open the imported chart and find an area that needs review.","For an editable chart, open Settings → Edit chart copy. Select a cell to add or correct a stitch. The video uses a test OXS chart.","Compare with the original, save the project and reopen it to check your changes."],
 ["warnings","Partial imports","Understand what may be missing.","Read the compatibility message after importing.","Compare dimensions, symbols, threads and special stitches with the original. Treat missing data as unconfirmed.","Keep the original file. If the result differs, note the format, app version and warning text."]
 ]}
 };
@@ -97,7 +97,7 @@ function makeIcon(id) {
  icon.textContent = String.fromCodePoint(icons[id]);
  return icon;
 }
-const clips = {toolbar: "toolbar", view: "view", stock: "stock", calendar: "calendar", legend: "legend", minimap: "minimap", finder: "finder", mark: "mark", preview: "preview", settings: "settings", backup: "backup", guides: "guides", palettes: "palettes"};
+const clips = {toolbar: "toolbar", view: "view", stock: "stock", calendar: "calendar", legend: "legend", minimap: "minimap", finder: "finder", mark: "mark", preview: "preview", settings: "settings", backup: "backup", guides: "guides", palettes: "palettes", canvas: "canvas", history: "history", manual: "manual"};
 function addVideo(section, id, title) {
  const clip = clips[id];
  if (!clip) return;
