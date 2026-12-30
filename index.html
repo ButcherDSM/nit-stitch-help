@@ -93,7 +93,7 @@ function makeIcon(id) {
  icon.textContent = String.fromCodePoint(icons[id]);
  return icon;
 }
-const clips = {toolbar: "toolbar", view: "view", stock: "stock", calendar: "calendar"};
+const clips = {toolbar: "toolbar", view: "view", stock: "stock", calendar: "calendar", legend: "legend", minimap: "minimap", finder: "finder", mark: "mark"};
 function addVideo(section, id, title) {
  const clip = clips[id];
  if (!clip) return;
