@@ -25,7 +25,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </head>
 <body id="top">
 <header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
-<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
+<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick"></div></section><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
 <script>
 const content={
@@ -45,8 +45,8 @@ items:[
 ["minimap","Мінікарта","Швидко перейдіть до потрібної частини схеми.","Відкрийте мінікарту кнопкою на робочій панелі.","Рамка показує видиму частину схеми. Натисніть на інше місце, щоб перейти до нього.","Закрийте мінікарту, щоб повернутися до роботи."],
 ["history","Історія та статистика","Переглядайте прогрес і виправляйте позначки.","Відкрийте статистику, щоб побачити виконані й невиконані стібки.","Відкрийте історію позначок для перегляду змін за днями.","Скористайтеся скасуванням або повтором, якщо потрібно виправити останню дію."],
 ["toolbar","Налаштування панелі","Залиште під рукою потрібні інструменти.","Відкрийте налаштування та виберіть налаштування панелі.","Додайте потрібні кнопки або приховайте ті, якими не користуєтеся.","Перетягніть кнопки, щоб змінити їхній порядок, і поверніться до схеми."],
-["calendar","Календар і прогрес","Переглядайте активність за днями та проєктами.","Відкрийте розділ «Активність і планування».","Виберіть день у календарі, щоб побачити проєкти та кількість стібків.","За потреби перегляньте щоденні цілі та прогноз завершення. Якщо історія недоступна, підсумки можуть бути неповними."],
-["stock","Запаси та покупки","Обліковуйте наявні нитки й складайте список покупок.","Відкрийте «Запаси ниток» і увімкніть склад.","На вкладці «Склад» додайте запас за брендом і номером та вкажіть кількість.","Відкрийте вкладку «Покупки», щоб переглянути список потрібних ниток."],
+["calendar","Календар і прогрес","Переглядайте активність за днями та проєктами.","Відкрийте розділ «Активність і планування».","Виберіть день у календарі, щоб побачити проєкти та кількість стібків.","Наприклад, виберіть учорашній день, щоб побачити, скільки стібків ви виконали в кожному проєкті. Якщо історія недоступна, підсумки можуть бути неповними."],
+["stock","Запаси та покупки","Обліковуйте наявні нитки й складайте список покупок.","Відкрийте «Запаси ниток» і увімкніть склад.","На вкладці «Склад» додайте запас за брендом і номером та вкажіть кількість.","Наприклад, додайте на склад DMC 310 і наявну кількість мотків. На вкладці «Покупки» перегляньте потрібні нитки."],
 ["manual","Ручна перевірка імпорту","Виправте результат розпізнавання та звірте його з оригіналом.","Відкрийте імпортовану схему і знайдіть ділянку, яка потребує перевірки.","Скористайтеся доступними інструментами ручної правки, щоб виправити сітку, легенду або стібки.","Порівняйте результат з оригіналом, збережіть проєкт і відкрийте його знову, щоб перевірити зміни."],
 ["warnings","Якщо імпорт частковий","Дізнайтеся, що могло залишитися поза схемою.","Прочитайте повідомлення про сумісність після імпорту.","Порівняйте розміри, символи, нитки й спеціальні стібки з оригіналом. Відсутні дані не слід вважати підтвердженими.","Збережіть вихідний файл. Якщо результат відрізняється, занотуйте формат, версію застосунку та текст попередження."]
 ]},
@@ -66,8 +66,8 @@ items:[
 ["minimap","Mini-map","Move quickly to another part of the chart.","Open the mini-map from the workspace toolbar.","The frame shows the visible part of the chart. Tap another location to move there.","Close the mini-map to return to stitching."],
 ["history","History and statistics","Review progress and correct marks.","Open statistics to see completed and remaining stitches.","Open mark history to review changes by day.","Use Undo or Redo to correct the latest action."],
 ["toolbar","Customize the toolbar","Keep your most useful tools close at hand.","Open Settings and choose toolbar customization.","Add the buttons you need or hide those you do not use.","Drag buttons to change their order, then return to the chart."],
-["calendar","Calendar and progress","Review activity by day and project.","Open Activity and planning.","Select a day in the calendar to see projects and stitch counts.","Review daily goals and the completion forecast if needed. Totals can be incomplete if history is unavailable."],
-["stock","Thread stash and shopping","Keep track of threads and your shopping list.","Open Thread stash and enable it.","On the Stash tab, add thread by brand and number and enter the quantity.","Open the Shopping tab to review the threads you need."],
+["calendar","Calendar and progress","Review activity by day and project.","Open Activity and planning.","Select a day in the calendar to see projects and stitch counts.","For example, select yesterday to see how many stitches you completed in each project. Totals can be incomplete if history is unavailable."],
+["stock","Thread stash and shopping","Keep track of threads and your shopping list.","Open Thread stash and enable it.","On the Stash tab, add thread by brand and number and enter the quantity.","For example, add DMC 310 and the number of skeins you own. Open the Shopping tab to review needed threads."],
 ["manual","Review an import","Correct the recognition result and compare it with the original.","Open the imported chart and find an area that needs review.","Use the available editing tools to correct the grid, legend or stitches.","Compare with the original, save the project and reopen it to check your changes."],
 ["warnings","Partial imports","Understand what may be missing.","Read the compatibility message after importing.","Compare dimensions, symbols, threads and special stitches with the original. Treat missing data as unconfirmed.","Keep the original file. If the result differs, note the format, app version and warning text."]
 ]}
@@ -109,14 +109,16 @@ function render(){
  el("nav").replaceChildren();const h=document.createElement("strong");h.textContent=c.contents;el("nav").append(h,link("formats",lang==="uk"?"Формати файлів":"File formats"));
  el("guides").replaceChildren();el("quick").replaceChildren();
  c.items.forEach(([id,name,desc,...steps])=>{
-  el("nav").append(link(id,name));el("quick").append(link(id,name));
+  el("nav").append(link(id,name));
   const s=document.createElement("section");s.id=id;s.className="guide";
   const t=document.createElement("h2");const icons={import:"📥",library:"📚",canvas:"🧵",mark:"✓",finder:"⌕",settings:"⚙",backup:"☁",preview:"🖼",warnings:"⚠",manual:"✎",legend:"◉",view:"▦",minimap:"▧",history:"▥",toolbar:"☷",calendar:"▦",stock:"🧵"};t.textContent=(icons[id]||"•")+" "+name;s.append(t);
   const p=document.createElement("p");p.textContent=desc;s.append(p);
   const label=document.createElement("strong");label.textContent=lang==="uk"?"Як користуватися":"How to use";s.append(label);
   const ol=document.createElement("ol");steps.forEach(x=>{const li=document.createElement("li");li.textContent=x;ol.append(li)});s.append(ol);
   const a=link("top",c.back);a.className="top";s.append(a);el("guides").append(s);
- });filter();
+ });
+ const groups=lang==="uk"?[["Перші кроки",["import","library","mark"]],["Налаштування виду та зручності",["toolbar","view","legend","canvas","minimap"]],["Планування та матеріали",["calendar","stock","history","preview"]],["Імпорт і збереження",["manual","warnings","backup"]]]:[["Getting started",["import","library","mark"]],["Appearance and convenience",["toolbar","view","legend","canvas","minimap"]],["Planning and materials",["calendar","stock","history","preview"]],["Import and backups",["manual","warnings","backup"]]];
+ groups.forEach(([title,ids])=>{const h=document.createElement("h3");h.textContent=title;const box=document.createElement("div");box.className="quick";ids.forEach(id=>{const item=c.items.find(x=>x[0]===id);if(item)box.append(link(id,item[1]))});el("quick").append(h,box)});filter();
 }
 function filter(){const q=el("search").value.trim().toLocaleLowerCase(lang);let n=0;document.querySelectorAll(".guide").forEach(s=>{const match=s.textContent.toLocaleLowerCase(lang).includes(q);s.hidden=!match;if(match)n++});el("empty").hidden=n!==0}
 for(const l of ["uk","en"])el(l).addEventListener("click",()=>{lang=l;el("search").value="";render()});
