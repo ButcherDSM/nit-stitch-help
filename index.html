@@ -17,7 +17,7 @@ main{max-width:1120px;margin:auto;padding:22px 20px 48px}.search{width:100%;bord
 .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;margin-top:20px}nav,.guide,.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 nav{align-self:start;position:sticky;top:12px}nav a,.quick a{display:block;color:var(--navy);text-decoration:none;padding:9px 12px;border-radius:9px;font-weight:600}nav a:hover,.quick a:hover{background:#e7f0ff;color:var(--blue)}
 .guide,.intro{margin-bottom:14px;scroll-margin-top:12px}.guide h2,.intro h2{margin:0 0 8px;line-height:1.25;font-size:24px}.guide p,.intro p{margin:6px 0 12px}.guide ol{padding-left:25px;margin:8px 0}.guide li{padding:4px 0}.note{background:#eaf2ff;border-left:4px solid var(--blue);padding:10px 13px;border-radius:5px;color:var(--navy)}
-.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.quick a{background:#eaf2ff;border:1px solid var(--line)}.muted{color:var(--muted);font-size:14px}.top{display:inline-block;color:var(--blue);font-size:14px;margin-top:8px}
+.format-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:0;list-style:none}.format-grid li{background:#f5f8fd;border:1px solid var(--line);border-radius:12px;padding:14px}.format-grid strong{display:block;color:var(--navy);font-size:18px}.format-grid span{display:block;margin-top:4px;color:var(--muted);font-size:14px}.guide h2{display:flex;align-items:center;gap:10px}.guide ol{line-height:1.65}.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.quick a{background:#eaf2ff;border:1px solid var(--line)}.muted{color:var(--muted);font-size:14px}.top{display:inline-block;color:var(--blue);font-size:14px;margin-top:8px}
 footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-size:14px}[hidden]{display:none!important}
 .toolmap{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolmap a{display:flex;align-items:center;gap:8px;background:#eaf2ff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--navy);font-weight:600}.toolmap b{display:grid;place-items:center;width:30px;height:30px;background:var(--blue);color:white;border-radius:7px;font-size:19px}
 @media(max-width:720px){.layout{grid-template-columns:1fr}nav{position:static}nav a{display:inline-block;padding:6px 9px}.guide,.intro,nav{padding:15px}main{padding:14px 12px 32px}}
@@ -25,7 +25,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </head>
 <body id="top">
 <header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
-<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
+<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
 <script>
 const content={
@@ -40,6 +40,7 @@ items:[
 ["settings","Налаштування","Змініть вигляд і поведінку застосунку.","Натисніть шестерню у верхній панелі.","Виберіть оформлення, вигляд схеми або мову. Доступні українська й англійська в оновленому інтерфейсі.","Через налаштування панелі можна змінити порядок і видимість інструментів.","Увімкніть «Не вимикати екран», якщо хочете залишити екран активним під час вишивання."],
 ["backup","Копії та відновлення","Збережіть резервну копію перед перенесенням проєкту.","Відкрийте налаштування й розділ «Копії».","Створіть резервну копію та збережіть її через системне меню. Локальні автокопії доступні у відповідному списку.","Для відновлення виберіть копію. Перевірте назву відновленого проєкту та його прогрес.","Перед перенесенням на інший пристрій збережіть окрему копію .nit. Не видаляйте оригінал, доки не перевірите відновлений проєкт."],
 ["preview","Перегляд і матеріали","Перевірте вигляд вишивки та потребу в тканині.","Відкрийте перегляд готової вишивки. Перемикайте готовий вигляд і поточний прогрес.","За допомогою налаштувань тканини перевірте розмір, щільність і припуски.","Перегляд не змінює позначки виконаних стібків."],
+["manual","Ручна перевірка імпорту","Виправте результат розпізнавання та звірте його з оригіналом.","Відкрийте імпортовану схему і знайдіть ділянку, яка потребує перевірки.","Скористайтеся доступними інструментами ручної правки, щоб виправити сітку, легенду або стібки.","Порівняйте результат з оригіналом, збережіть проєкт і відкрийте його знову, щоб перевірити зміни."],
 ["warnings","Якщо імпорт частковий","Дізнайтеся, що могло залишитися поза схемою.","Прочитайте повідомлення про сумісність після імпорту.","Порівняйте розміри, символи, нитки й спеціальні стібки з оригіналом. Відсутні дані не слід вважати підтвердженими.","Збережіть вихідний файл. Якщо результат відрізняється, занотуйте формат, версію застосунку та текст попередження."]
 ]},
 en:{
@@ -53,6 +54,7 @@ items:[
 ["settings","Settings","Adjust the app and chart appearance.","Tap the gear in the top bar.","Choose the appearance, chart view or language. The updated interface offers Ukrainian and English.","Customize the toolbar to change tool order and visibility.","Enable Keep screen on to keep the display awake while stitching."],
 ["backup","Backups and restore","Save a backup before moving a project.","Open Settings and then Backups.","Create a backup and save it through the system share interface. Local automatic backups are available in their list.","Choose a backup to restore. Check the restored project name and progress.","Save a separate .nit copy before moving to another device. Keep the original until you have verified the restored project."],
 ["preview","Preview and materials","Review the finished appearance and fabric requirements.","Open the finished-stitch preview. Switch between the finished view and current progress.","Use fabric settings to check dimensions, count and margins.","Previewing does not change completed-stitch marks."],
+["manual","Review an import","Correct the recognition result and compare it with the original.","Open the imported chart and find an area that needs review.","Use the available editing tools to correct the grid, legend or stitches.","Compare with the original, save the project and reopen it to check your changes."],
 ["warnings","Partial imports","Understand what may be missing.","Read the compatibility message after importing.","Compare dimensions, symbols, threads and special stitches with the original. Treat missing data as unconfirmed.","Keep the original file. If the result differs, note the format, app version and warning text."]
 ]}
 };
@@ -63,8 +65,22 @@ function render(){
  const c=content[lang];document.documentElement.lang=lang;document.title="NIT Stitch — "+c.title;
  el("formatsTitle").textContent=lang==="uk"?"📂 Формати файлів":"📂 File formats";
  el("formatsList").replaceChildren();
- const formats=lang==="uk"?["SAGA — пряме відкриття", "OXS — схема", "XSD — схема, підтримка залежить від версії", "NIT — проєкт із прогресом", "Векторний PDF — частковий імпорт", "Растровий PDF — у розробці"]:["SAGA — opens directly", "OXS — chart", "XSD — chart, support depends on version", "NIT — project with progress", "Vector PDF — partial import", "Raster PDF — in development"];
- formats.forEach(text=>{const li=document.createElement("li");li.textContent=text;el("formatsList").append(li)});
+ const formats=lang==="uk"?[
+ ["SAGA", "Відкривайте файл .saga безпосередньо. Перевірте схему та перенесений прогрес."],
+ ["OXS", "Відкрийте файл .oxs, щоб додати схему до бібліотеки."],
+ ["XSD", "Імпортуйте схему Pattern Maker. Підтримка залежить від версії файлу та пристрою."],
+ ["NIT", "Зберігайте й переносіть власний проєкт разом із прогресом."],
+ ["Векторний PDF", "Схема може розпізнатися частково. Перевірте символи, нитки та пропущені елементи."],
+ ["Растровий PDF", "Підтримка сканів і PDF із зображеннями зараз у розробці."]
+ ]:[
+ ["SAGA", "Open a .saga file directly. Check the chart and any imported progress."],
+ ["OXS", "Open an .oxs file to add a chart to your library."],
+ ["XSD", "Import a Pattern Maker chart. Support depends on the file version and device."],
+ ["NIT", "Save and transfer your own project with its progress."],
+ ["Vector PDF", "Charts may import partially. Check symbols, threads and omitted elements."],
+ ["Raster PDF", "Support for scans and image-based PDFs is in development."]
+ ];
+ formats.forEach(([name,description])=>{const li=document.createElement("li"),title=document.createElement("strong"),body=document.createElement("span");title.textContent=name;body.textContent=description;li.append(title,body);el("formatsList").append(li)});
  el("formatsNote").textContent=lang==="uk"?"Після імпорту перевіряйте схему за оригіналом.":"After importing, check the chart against the original.";
  el("toolsTitle").textContent=lang==="uk"?"Кнопки робочого поля":"Workspace buttons";
  el("toolsNote").textContent=lang==="uk"?"Натисніть кнопку, щоб перейти до пояснення. Порядок інструментів можна змінити в застосунку.":"Tap a button to read its guide. Tool order can be changed in the app.";
@@ -81,7 +97,7 @@ function render(){
  c.items.forEach(([id,name,desc,...steps])=>{
   el("nav").append(link(id,name));el("quick").append(link(id,name));
   const s=document.createElement("section");s.id=id;s.className="guide";
-  const t=document.createElement("h2");const icons={import:"📥",library:"📚",canvas:"🧵",mark:"✓",finder:"⌕",settings:"⚙",backup:"☁",preview:"🖼",warnings:"⚠"};t.textContent=(icons[id]||"•")+" "+name;s.append(t);
+  const t=document.createElement("h2");const icons={import:"📥",library:"📚",canvas:"🧵",mark:"✓",finder:"⌕",settings:"⚙",backup:"☁",preview:"🖼",warnings:"⚠",manual:"✎"};t.textContent=(icons[id]||"•")+" "+name;s.append(t);
   const p=document.createElement("p");p.textContent=desc;s.append(p);
   const ol=document.createElement("ol");steps.forEach(x=>{const li=document.createElement("li");li.textContent=x;ol.append(li)});s.append(ol);
   const a=link("top",c.back);a.className="top";s.append(a);el("guides").append(s);
