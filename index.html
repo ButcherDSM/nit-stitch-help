@@ -29,7 +29,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </head>
 <body id="top">
 <header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
-<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
+<main><section class="intro" id="about"><h2 id="aboutTitle"></h2><p id="aboutText"></p></section><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
 <script>
 const content={
@@ -146,6 +146,8 @@ function addVideo(section, id, title, buttonLabel) {
 }
 function render(){
  const c=content[lang];document.documentElement.lang=lang;document.title="NIT Stitch — "+c.title;
+ el("aboutTitle").textContent=lang==="uk"?"Що таке NIT Stitch?":"What is NIT Stitch?";
+ el("aboutText").textContent=lang==="uk"?"NIT Stitch — застосунок для вишивання хрестиком. Він допомагає відкривати цифрові схеми, знаходити потрібні нитки й стібки, позначати виконане та відстежувати прогрес. У бібліотеці можна зберігати проєкти, а в календарі й обліку ниток — планувати роботу та покупки.":"NIT Stitch is an app for cross-stitch embroidery. Open digital charts, find threads and stitches, mark completed work and track your progress. Keep projects in the library and use the calendar and thread inventory to plan your stitching and purchases.";
  el("formatsTitle").replaceChildren(makeIcon("formats"), document.createTextNode(lang === "uk" ? "Формати файлів" : "File formats"));
  el("formatsList").replaceChildren();
  const formats=lang==="uk"?[
