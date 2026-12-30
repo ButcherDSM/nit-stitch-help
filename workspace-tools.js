@@ -28,6 +28,17 @@ function railIcon(code) {
 }
 function renderWorkspaceRail() {
  const uk=lang==="uk";
+ const home=el("homeLink");
+ const homeName=uk?"На головну":"Home";
+ const homeLabel=document.createElement("span");
+ homeLabel.className="rail-label";
+ homeLabel.textContent=homeName;
+ home.replaceChildren(railIcon(0xf107),homeLabel);
+ home.title=homeName;
+ home.setAttribute("aria-label",homeName);
+ home.onclick=()=>{
+  if (location.hash==="#top") window.scrollTo({top:0});
+ };
  el("railTitle").textContent=uk?"Панель робочого поля":"Workspace toolbar";
  const rail=el("workspaceTools");
  rail.replaceChildren();

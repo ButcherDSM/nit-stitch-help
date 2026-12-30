@@ -30,6 +30,8 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 .workspace-rail h2{font-size:15px;margin:4px 8px 10px;line-height:1.3;color:white}
 .workspace-rail a{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;border-radius:9px;padding:7px;margin:2px 0;font-weight:600;font-size:14px;line-height:1.25}
 .workspace-rail a:hover,.workspace-rail a[aria-current=true]{background:#ffffff30}
+.workspace-rail .rail-home{position:sticky;top:0;z-index:2;background:#103568;border:1px solid #ffffff55;margin:0 0 8px}
+.workspace-rail .rail-home:hover{background:#174783}
 .rail-icon{font-family:WorkspaceIcons;font-weight:normal;font-size:25px;line-height:1;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;background:#ffffff20}
 @font-face{font-family:WorkspaceIcons;src:url(media/WorkspaceIcons.otf) format("opentype");font-display:block}
 .contents-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:0 0 14px}
@@ -42,7 +44,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 <body id="top">
 <header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
 <main><div class="layout">
-<aside class="workspace-rail" aria-label="Workspace tools"><h2 id="railTitle"></h2><div id="workspaceTools"></div></aside>
+<aside class="workspace-rail" aria-label="Workspace tools"><a id="homeLink" class="rail-home" href="#top"></a><h2 id="railTitle"></h2><div id="workspaceTools"></div></aside>
 <div><section class="intro" id="about"><h2 id="aboutTitle"></h2><p id="aboutOrigin"></p><p id="aboutText"></p><p id="aboutFocus"></p><p id="aboutPlatforms"></p></section>
 <section class="intro" id="toolDetail" hidden><h2 id="toolTitle"></h2><p id="toolDescription"></p><a id="toolGuide"></a></section>
 <input id="search" class="search" type="search" aria-label="Search help">
