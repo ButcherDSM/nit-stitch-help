@@ -25,7 +25,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </head>
 <body id="top">
 <header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
-<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><section class="intro" id="formats"><h2 id="formatsTitle"></h2><p id="formatsText"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
+<main><input id="search" class="search" type="search" aria-label="Search help"><div class="layout"><nav id="nav" aria-label="Guide sections"></nav><div><section class="intro"><h2 id="start"></h2><p id="intro"></p><div id="quick" class="quick"></div></section><section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList"></ul><p id="formatsNote" class="muted"></p></section><section class="intro"><h2 id="toolsTitle"></h2><p id="toolsNote" class="muted"></p><div id="toolmap" class="toolmap"></div></section><div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
 <script>
 const content={
@@ -62,7 +62,10 @@ function link(id,label){const a=document.createElement("a");a.href="#"+id;a.text
 function render(){
  const c=content[lang];document.documentElement.lang=lang;document.title="NIT Stitch — "+c.title;
  el("formatsTitle").textContent=lang==="uk"?"📂 Формати файлів":"📂 File formats";
- el("formatsText").textContent=lang==="uk"?"SAGA відкривається безпосередньо в NIT Stitch. OXS і XSD — формати схем; підтримка XSD залежить від версії файлу та пристрою. NIT — формат проєкту з прогресом. Векторні PDF зі схемами відкриваються частково; розпізнавання залежить від структури файлу. Підтримка растрових PDF ще в розробці. Перевіряйте попередження, кольори, символи й стібки за оригіналом.":"SAGA files open directly in NIT Stitch. OXS and XSD are chart formats; XSD support depends on the file version and device. NIT stores a project and its progress. Vector PDF charts can be partially imported; recognition depends on the file structure. Raster PDF support is still in development. Check warnings, colours, symbols and stitches against the original.";
+ el("formatsList").replaceChildren();
+ const formats=lang==="uk"?["SAGA — пряме відкриття", "OXS — схема", "XSD — схема, підтримка залежить від версії", "NIT — проєкт із прогресом", "Векторний PDF — частковий імпорт", "Растровий PDF — у розробці"]:["SAGA — opens directly", "OXS — chart", "XSD — chart, support depends on version", "NIT — project with progress", "Vector PDF — partial import", "Raster PDF — in development"];
+ formats.forEach(text=>{const li=document.createElement("li");li.textContent=text;el("formatsList").append(li)});
+ el("formatsNote").textContent=lang==="uk"?"Після імпорту перевіряйте схему за оригіналом.":"After importing, check the chart against the original.";
  el("toolsTitle").textContent=lang==="uk"?"Кнопки робочого поля":"Workspace buttons";
  el("toolsNote").textContent=lang==="uk"?"Натисніть кнопку, щоб перейти до пояснення. Порядок інструментів можна змінити в застосунку.":"Tap a button to read its guide. Tool order can be changed in the app.";
  el("toolmap").replaceChildren();
@@ -90,6 +93,7 @@ el("search").addEventListener("input",filter);render();
 </script>
 </body>
 </html>
+
 
 
 
