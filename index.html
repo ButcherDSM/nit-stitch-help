@@ -32,6 +32,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 .workspace-rail a:hover,.workspace-rail a[aria-current=true]{background:#ffffff30}
 .workspace-rail .rail-home{position:sticky;top:0;z-index:2;background:#103568;border:1px solid #ffffff55;margin:0 0 8px}
 .workspace-rail .rail-home:hover{background:#174783}
+.langs select{font:inherit;border:1px solid #a9c5ef;border-radius:20px;padding:7px 12px;background:white;color:var(--navy);max-width:100%}
 .rail-icon{font-family:WorkspaceIcons;font-weight:normal;font-size:25px;line-height:1;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;background:#ffffff20}
 @font-face{font-family:WorkspaceIcons;src:url(media/WorkspaceIcons.otf) format("opentype");font-display:block}
 .contents-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:0 0 14px}
@@ -42,7 +43,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </style>
 </head>
 <body id="top">
-<header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><button id="uk" aria-pressed="true">Українська</button><button id="en" aria-pressed="false">English</button></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
+<header><div class="brand"><span class="logo">NIT Stitch</span><div class="langs"><select id="languageSelect" aria-label="Language"></select></div></div><h1 id="title"></h1><p id="subtitle"></p></header>
 <main><div class="layout">
 <aside class="workspace-rail" aria-label="Workspace tools"><a id="homeLink" class="rail-home" href="#top"></a><h2 id="railTitle"></h2><div id="workspaceTools"></div></aside>
 <div><section class="intro" id="about"><h2 id="aboutTitle"></h2><p id="aboutOrigin"></p><p id="aboutText"></p><p id="aboutFocus"></p><p id="aboutPlatforms"></p></section>
@@ -53,6 +54,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 <section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section>
 <div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
+<script src="translations.js"></script>
 <script src="workspace-tools.js"></script>
 <script>
 const content={
@@ -109,7 +111,46 @@ items:[
 ["warnings","Partial imports","Understand what may be missing.","Read the compatibility message after importing.","Compare dimensions, symbols, threads and special stitches with the original. Treat missing data as unconfirmed.","Keep the original file. If the result differs, note the format, app version and warning text."]
 ]}
 };
-let lang="uk";
+const languages=[
+ ["uk","🇺🇦","Українська"],["en","🇬🇧","English"],["pl","🇵🇱","Polski"],
+ ["de","🇩🇪","Deutsch"],["fr","🇫🇷","Français"],["es","🇪🇸","Español"],
+ ["it","🇮🇹","Italiano"],["pt-BR","🇧🇷","Português (Brasil)"],
+ ["nl","🇳🇱","Nederlands"],["ja","🇯🇵","日本語"],["ko","🇰🇷","한국어"]
+];
+function supportedLanguage(value) {
+ if (!value) return null;
+ const tag=value.toLowerCase().replace("_","-");
+ return languages.find(([id])=>id.toLowerCase()===tag)?.[0] ||
+  languages.find(([id])=>id.toLowerCase()===tag.split("-")[0])?.[0] ||
+  (tag.startsWith("pt")?"pt-BR":null);
+}
+let lang=supportedLanguage(new URL(location.href).searchParams.get("lang")) || "uk";
+function localizeHelp(root) {
+ const dictionary=helpTranslations[lang];
+ if (!dictionary) return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()) {
+  const node=walker.currentNode;
+  if(node.parentElement?.closest("script,style,select")) continue;
+  const value=dictionary[node.textContent];
+  if(value) node.textContent=value;
+ }
+ for(const node of root.querySelectorAll("[title],[aria-label],input[placeholder]")) {
+  for(const attr of ["title","aria-label","placeholder"]) {
+   const value=dictionary[node.getAttribute(attr)];
+   if(value) node.setAttribute(attr,value);
+  }
+ }
+}
+function setHelpLanguage(value) {
+ lang=supportedLanguage(value)||"uk";
+ const url=new URL(location.href);
+ url.searchParams.set("lang",lang);
+ history.replaceState(null,"",url);
+ el("languageSelect").value=lang;
+ el("search").value="";
+ render();
+}
 const el=id=>document.getElementById(id);
 function link(id,label){const a=document.createElement("a");a.href="#"+id;a.textContent=label;return a}
 const icons = {
@@ -168,7 +209,7 @@ function addVideo(section, id, title, buttonLabel) {
  section.append(details);
 }
 function render(){
- const c=content[lang];document.documentElement.lang=lang;document.title="NIT Stitch — "+c.title;
+ const c=content[lang]||content.en;document.documentElement.lang=lang;document.title="NIT Stitch — "+(helpTranslations[lang]?.[c.title]||c.title);
  el("aboutTitle").textContent=lang==="uk"?"Що таке NIT Stitch?":"What is NIT Stitch?";
  el("aboutOrigin").textContent=lang==="uk"?"NIT Stitch — застосунок для вишивання хрестиком. Спочатку я задумав його для своєї коханої дружини, щоб їй було зручніше вишивати. Згодом мені стало цікаво розвивати можливості застосунку й додавати нові інструменти.":"NIT Stitch is an app for cross-stitch embroidery. I originally envisioned it for my beloved wife, to make stitching more comfortable for her. Over time, I became interested in expanding the app’s capabilities and adding new tools.";
  el("aboutText").textContent=lang==="uk"?"Відкривайте цифрові схеми, знаходьте потрібні нитки й стібки, позначайте виконане та відстежуйте прогрес. Бібліотека, календар і облік ниток допомагають організувати роботу та покупки.":"Open digital charts, find threads and stitches, mark completed work and track your progress. The library, calendar and thread inventory help you organize projects and purchases.";
@@ -225,7 +266,6 @@ function render(){
  credit.textContent=lang==="uk"?"Іконки Google Material Icons · ліцензія":"Google Material Icons · license";
  el("foot").append(document.createTextNode(" · "),credit);
  el("search").placeholder=c.search;el("search").setAttribute("aria-label",c.search);
- for(const l of ["uk","en"])el(l).setAttribute("aria-pressed",String(l===lang));
  el("nav").replaceChildren();const h=document.createElement("strong");h.textContent=c.contents;el("nav").append(h,link("stitch-techniques",lang==="uk"?"Складні стібки":"Special stitches"),link("formats",lang==="uk"?"Формати файлів":"File formats"));
  el("guides").replaceChildren();
  c.items.forEach(([id,name,desc,...steps])=>{
@@ -269,9 +309,15 @@ function render(){
   }
  }
  filter();
+ localizeHelp(document.body);
 }
 function filter(){const q=el("search").value.trim().toLocaleLowerCase(lang);let n=0;document.querySelectorAll(".guide").forEach(s=>{const match=s.textContent.toLocaleLowerCase(lang).includes(q);s.hidden=!match;if(match)n++});el("empty").hidden=n!==0}
-for(const l of ["uk","en"])el(l).addEventListener("click",()=>{lang=l;el("search").value="";render()});
+for(const [id,flag,name] of languages) {
+ const option=document.createElement("option");
+ option.value=id;option.textContent=flag+" "+name;el("languageSelect").append(option);
+}
+el("languageSelect").value=lang;
+el("languageSelect").addEventListener("change",e=>setHelpLanguage(e.target.value));
 el("search").addEventListener("input",filter);render();
 </script>
 </body>

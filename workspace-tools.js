@@ -74,6 +74,7 @@ function showWorkspaceTool(scroll) {
  const guide=el("toolGuide");
  guide.href="#"+tool[6];
  guide.textContent=uk?"Відкрити розділ посібника":"Open the guide section";
+ localizeHelp(panel);
  if (scroll) panel.scrollIntoView({block:"start"});
 }
 window.addEventListener("hashchange",()=>showWorkspaceTool(true));
