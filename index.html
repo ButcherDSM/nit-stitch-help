@@ -49,6 +49,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 <section class="intro" id="toolDetail" hidden><h2 id="toolTitle"></h2><p id="toolDescription"></p><a id="toolGuide"></a></section>
 <input id="search" class="search" type="search" aria-label="Search help">
 <details class="contents-box"><summary id="contentsTitle"></summary><nav id="nav" aria-label="Guide sections"></nav></details>
+<section class="intro" id="stitch-techniques"><h2 id="techniquesTitle"></h2><p id="techniquesIntro"></p><ul id="techniquesLinks" class="format-grid"></ul><p id="techniquesNote" class="muted"></p></section>
 <section class="intro" id="formats"><h2 id="formatsTitle"></h2><ul id="formatsList" class="format-grid"></ul><p id="formatsNote" class="muted"></p></section>
 <div id="guides"></div><p id="empty" hidden></p></div></div></main>
 <footer id="foot"></footer>
@@ -203,6 +204,21 @@ function render(){
  el("formatsNote").textContent=lang==="uk"?"Після імпорту перевіряйте схему за оригіналом.":"After importing, check the chart against the original.";
  renderWorkspaceRail();
  el("contentsTitle").textContent=lang==="uk"?"Зміст посібника":"Guide contents";
+ const uk=lang==="uk";
+ el("techniquesTitle").textContent=uk?"Складні стібки · відеоуроки":"Special stitches · video lessons";
+ el("techniquesIntro").textContent=uk?"Перегляньте рухи голки на тканині, перш ніж виконувати ці стібки за схемою.":"See how the needle moves through the fabric before working these stitches on your chart.";
+ el("techniquesNote").textContent=uk?"Відеоуроки DMC відкриваються на сайті англійською мовою.":"DMC video tutorials open on its website in English.";
+ el("techniquesLinks").replaceChildren();
+ for(const [url,ua,en,ud,ed] of [
+  ["https://www.dmc.com/GB/en-GB/video-embroidery-back-stitch","Бекстіч","Backstitch","Контурні лінії та дрібні деталі.","Outline shapes and add small details."],
+  ["https://www.dmc.com/US/en/video-embroidery-french-knot-stitch","Французький вузлик","French knot","Об’ємна крапка на тканині.","Make a raised dot on the fabric."],
+  ["https://www.dmc.com/US/en/video-embroidery-cross-stitch","Хрестик","Cross stitch","Основний стібок для початку роботи.","The basic stitch to get started."]
+ ]) {
+  const li=document.createElement("li"), title=document.createElement("strong"), desc=document.createElement("p"), a=document.createElement("a");
+  title.textContent=uk?ua:en;desc.textContent=uk?ud:ed;
+  a.href=url;a.textContent=uk?"Дивитися відео на DMC":"Watch video on DMC";
+  li.append(title,desc,a);el("techniquesLinks").append(li);
+ }
  for(const [id,v] of Object.entries({title:c.title,subtitle:c.sub,foot:c.foot,empty:c.empty}))el(id).textContent=v;
  const credit=document.createElement("a");
  credit.href="media/WorkspaceIcons-LICENSE.txt";
@@ -210,7 +226,7 @@ function render(){
  el("foot").append(document.createTextNode(" · "),credit);
  el("search").placeholder=c.search;el("search").setAttribute("aria-label",c.search);
  for(const l of ["uk","en"])el(l).setAttribute("aria-pressed",String(l===lang));
- el("nav").replaceChildren();const h=document.createElement("strong");h.textContent=c.contents;el("nav").append(h,link("formats",lang==="uk"?"Формати файлів":"File formats"));
+ el("nav").replaceChildren();const h=document.createElement("strong");h.textContent=c.contents;el("nav").append(h,link("stitch-techniques",lang==="uk"?"Складні стібки":"Special stitches"),link("formats",lang==="uk"?"Формати файлів":"File formats"));
  el("guides").replaceChildren();
  c.items.forEach(([id,name,desc,...steps])=>{
 
